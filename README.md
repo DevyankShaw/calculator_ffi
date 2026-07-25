@@ -14,7 +14,7 @@ A step-by-step, zero-abstraction educational project designed to master the inte
 ## 🗺️ Learning Roadmap
 
 - [x] **Phase 1: Simple Exported Functions** — `add`, `multiply`, `factorial`, `Int32`, `NativeFunction`, symbol lookup.
-- [ ] **Phase 2: String Handling** — `Pointer<Utf8>`, memory allocation, `malloc`, `free`.
+- [x] **Phase 2: String Handling** — `Pointer<Utf8>`, memory allocation, `malloc`, `free`, `toNativeUtf8()`, `toDartString()`.
 - [ ] **Phase 3: Memory Allocation & Ownership** — `calloc`, `malloc`, `free`, lifetime management.
 - [ ] **Phase 4: Arrays & Memory Safety** — Pass/return arrays (`Pointer<Int32>`, `Pointer<Double>`).
 - [ ] **Phase 5: Structs** — `Struct`, `@Int32()`, nested structures, external fields.

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - Phase 2: String Handling
+
+### Added
+- `StringService` and `StringBindings` handling native `Pointer<Utf8>` string marshalling.
+- Integration of string reversal, static string reading, and native printing.
+- `test/string_ffi_test.dart` test suite.
+
 ## [1.0.0] - Phase 1 Initial Release
 
 ### Added
