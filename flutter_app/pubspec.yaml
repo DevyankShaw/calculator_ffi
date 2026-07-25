@@ -1,0 +1,14 @@
+name: flutter_app
+description: Calculator app powered by C dynamic library via dart:ffi.
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  ffi: ^2.1.0
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0

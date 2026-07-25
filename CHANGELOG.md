@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.0] - Phase 1: Simple Exported Functions
+
+### Added
+- **Native C Library**: `calculator.h` and `calculator.c` declaring and implementing primitive exported functions (`add`, `multiply`, `factorial`, `subtract`, `power`).
+- **Clang Build System**: `build_native.sh` (macOS/Linux) and `build_native.bat` (Windows) for compiling C code into shared dynamic libraries (`.dylib`, `.so`, `.dll`).
+- **Dart FFI Layer**:
+  - `DynamicLibraryLoader`: Platform detection and directory search for `native/build` up parent directory tree.
+  - `CalculatorBindings`: Handwritten FFI bindings mapping native `Int32` functions (`add`, `multiply`, `factorial`, `subtract`, `power`) to Dart signatures using `lookupFunction()`.
+  - `CalculatorService`: Clean Dart service API hiding low-level FFI details.
+- **Console App & Demo**: `main.dart` entrypoint demonstrating native execution of all 5 C functions (`add`, `multiply`, `factorial`, `subtract`, `power`).
+- **Tests**: Comprehensive unit test suite in `calculator_ffi_test.dart` verifying arithmetic operations, powers, factorials, and error handling.
+- **Documentation**: Comprehensive learning guide `docs/phase_01.md` (with hands-on challenge) and running glossary `docs/ffi_notes.md`.
+
+### Refactored
+- Streamlined `CalculatorBindings` symbol lookup by using `library.lookupFunction<NativeAdd, DartAdd>('add')`.
+- Improved dynamic library path resolution to search parent directories dynamically.
