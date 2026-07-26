@@ -4,8 +4,8 @@
 
 ### Added
 - `StringService` and `StringBindings` handling native `Pointer<Utf8>` string marshalling.
-- Integration of string reversal, static string reading, and native printing.
-- `test/string_ffi_test.dart` test suite.
+- Integration of string reversal, uppercase conversion (`to_uppercase`), vowel counting (`count_vowels`), static string reading, and native printing.
+- `test/string_ffi_test.dart` test suite (16 tests for string operations).
 
 ## [1.0.0] - Phase 1 Initial Release
 

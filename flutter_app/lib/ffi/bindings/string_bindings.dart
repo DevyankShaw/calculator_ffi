@@ -37,12 +37,33 @@ typedef DartReverseString = Pointer<Utf8> Function(Pointer<Utf8> str);
 typedef NativeFreeString = Void Function(Pointer<Utf8> ptr);
 typedef DartFreeString = void Function(Pointer<Utf8> ptr);
 
+// ═══════════════════════════════════════════════════════════════════════════
+// Typedef Mappings for to_uppercase()
+//
+// C Declaration:
+//   char* to_uppercase(char* str);
+// ═══════════════════════════════════════════════════════════════════════════
+typedef NativeToUppercase = Pointer<Utf8> Function(Pointer<Utf8> str);
+typedef DartToUppercase = Pointer<Utf8> Function(Pointer<Utf8> str);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Typedef Mappings for count_vowels()
+//
+// C Declaration:
+//   int count_vowels(const char* str);
+// ═══════════════════════════════════════════════════════════════════════════
+typedef NativeCountVowels = Int32 Function(Pointer<Utf8> str);
+typedef DartCountVowels = int Function(Pointer<Utf8> str);
+
+
 /// Handwritten FFI Bindings for C string manipulation functions.
 class StringBindings {
   final DartPrintMessage printMessage;
   final DartGetVersion getVersion;
   final DartReverseString reverseString;
   final DartFreeString freeString;
+  final DartToUppercase toUppercase;
+  final DartCountVowels countVowels;
 
   /// Binds string functions from [library] into Dart functions.
   StringBindings(DynamicLibrary library)
@@ -53,5 +74,9 @@ class StringBindings {
         reverseString = library
             .lookupFunction<NativeReverseString, DartReverseString>('reverse_string'),
         freeString = library
-            .lookupFunction<NativeFreeString, DartFreeString>('free_string');
+            .lookupFunction<NativeFreeString, DartFreeString>('free_string'),
+        toUppercase = library
+            .lookupFunction<NativeToUppercase, DartToUppercase>('to_uppercase'),
+        countVowels = library
+            .lookupFunction<NativeCountVowels, DartCountVowels>('count_vowels');
 }

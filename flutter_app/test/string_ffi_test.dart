@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import '../lib/services/string_service.dart';
+import 'package:flutter_app/services/string_service.dart';
 
 void main() {
   late StringService stringService;
@@ -36,6 +36,53 @@ void main() {
 
       test('reverses string with spaces and punctuation', () {
         expect(stringService.reverseString('FFI 2026!'), equals('!6202 IFF'));
+      });
+    });
+
+    group('toUppercase()', () {
+      test('converts lowercase string to uppercase', () {
+        expect(stringService.toUppercase('hello'), equals('HELLO'));
+      });
+
+      test('converts mixed-case string to uppercase', () {
+        expect(stringService.toUppercase('Flutter FFI'), equals('FLUTTER FFI'));
+      });
+
+      test('handles strings with numbers and punctuation', () {
+        expect(stringService.toUppercase('Dart 3.10!'), equals('DART 3.10!'));
+      });
+
+      test('converts empty string to empty string', () {
+        expect(stringService.toUppercase(''), equals(''));
+      });
+
+      test('returns uppercase string unchanged', () {
+        expect(stringService.toUppercase('ALREADY UPPER'), equals('ALREADY UPPER'));
+      });
+    });
+
+    group('countVowels()', () {
+      test('counts vowels in simple lowercase string', () {
+        expect(stringService.countVowels('hello'), equals(2)); // e, o
+      });
+
+      test('counts vowels in mixed-case string', () {
+        expect(stringService.countVowels('Programming Is Fun'), equals(5)); // o, a, i, I, u
+      });
+
+      test('handles strings with no vowels', () {
+        expect(stringService.countVowels('rhythm myths'), equals(0));
+      });
+
+      test('counts all vowels in comprehensive test string', () {
+        expect(
+          stringService.countVowels('Education is the key to success'),
+          equals(11), // E, u, a, i, o, i, e, e, e, o, e, u, e
+        );
+      });
+
+      test('handles empty string', () {
+        expect(stringService.countVowels(''), equals(0));
       });
     });
   });

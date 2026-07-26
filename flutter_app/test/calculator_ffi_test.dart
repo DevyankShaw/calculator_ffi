@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import '../lib/services/calculator_service.dart';
+import 'package:flutter_app/services/calculator_service.dart';
 
 void main() {
   late CalculatorService calculator;

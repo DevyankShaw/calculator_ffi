@@ -39,6 +39,24 @@ EXPORT char* reverse_string(const char* str);
  */
 EXPORT void free_string(char* ptr);
 
+/**
+ * Converts a null-terminated UTF-8 string to uppercase.
+ * Allocates new memory on the heap for the result string.
+ * The caller IS RESPONSIBLE for freeing the returned memory using free_string().
+ * 
+ * @param str Input null-terminated C string
+ * @return Newly allocated uppercase C string, or NULL on error
+ */
+EXPORT char* to_uppercase(char* str);
+
+/**
+ * Counts the number of vowels in a null-terminated UTF-8 string.
+ * 
+ * @param str Input null-terminated C string
+ * @return Number of vowels in the string
+ */
+EXPORT int count_vowels(const char* str);
+
 #ifdef __cplusplus
 }
 #endif

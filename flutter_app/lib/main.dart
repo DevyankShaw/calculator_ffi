@@ -34,6 +34,16 @@ void main() {
   final reversed = strService.reverseString(sample);
   print('• reverseString("$sample") = "$reversed"');
 
+  // 4. Dynamic uppercase string in native C heap
+  const upperSample = 'Hello FFI!';
+  final uppercased = strService.toUppercase(upperSample);
+  print('• toUppercase("$upperSample") = "$uppercased"');
+
+  // 5. Count vowels in string via C
+  const vowelSample = 'Programming Is Fun';
+  final vowelCount = strService.countVowels(vowelSample);
+  print('• countVowels("$vowelSample") = $vowelCount');
+
   print('\n═══════════════════════════════════════════════════════════');
   print('All native arithmetic & string functions executed cleanly!');
 }

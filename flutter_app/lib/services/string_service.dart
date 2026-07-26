@@ -51,4 +51,41 @@ class StringService {
       calloc.free(inputPtr); // Rule 1: Dart allocated inputPtr, so Dart frees it!
     }
   }
+
+  /// Converts a Dart string to uppercase using C.
+  String toUppercase(String input) {
+    // 1. Convert Dart String → native UTF-8 memory
+    final Pointer<Utf8> inputPtr = input.toNativeUtf8();
+
+    try {
+      // 2. Call C: to_uppercase(inputPtr)
+      final Pointer<Utf8> resultPtr = _bindings.toUppercase(inputPtr);
+
+      // 3. Check for NULL (C failed to allocate)
+      if (resultPtr == nullptr) {
+        throw StateError('C function to_uppercase failed to allocate memory.');
+      }
+
+      // 4. Inner try-finally to free C-allocated memory
+      try {
+        return resultPtr.toDartString(); // Convert result back to Dart String
+      } finally {
+        _bindings.freeString(resultPtr); // Rule 2: Free C heap allocation
+      }
+    } finally {
+      calloc.free(inputPtr); // Rule 1: Free Dart native allocation
+    }
+  }
+
+  int countVowels(String input) {
+    // 1. Convert Dart String → native UTF-8 memory
+    final Pointer<Utf8> inputPtr = input.toNativeUtf8();
+
+    try {
+      // 2. Call C: count_vowels(inputPtr)
+      return _bindings.countVowels(inputPtr); // returns int → no need for inner try-finally
+    } finally {
+      calloc.free(inputPtr); // Rule 1: Free Dart native allocation
+    }
+  }
 }
