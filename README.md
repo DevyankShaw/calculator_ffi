@@ -26,7 +26,7 @@ A step-by-step, zero-abstraction educational project designed to master the inte
 
 ---
 
-## 🚀 Quick Start (Phase 1)
+## 🚀 Quick Start (Phase 1 & Phase 2)
 
 ### 1. Prerequisites
 - Clang compiler (`clang --version`)
@@ -37,7 +37,7 @@ A step-by-step, zero-abstraction educational project designed to master the inte
 # From project root:
 bash native/scripts/build_native.sh
 ```
-This compiles `native/src/calculator.c` using `clang` and outputs `libcalculator.dylib` (macOS), `libcalculator.so` (Linux), or `calculator.dll` (Windows) under `native/build/<platform>/`.
+This compiles `native/src/calculator.c` and `native/src/strings.c` using `clang` and outputs `libcalculator.dylib` (macOS), `libcalculator.so` (Linux), or `calculator.dll` (Windows) under `native/build/<platform>/`.
 
 ### 3. Run Unit Tests
 ```bash
@@ -59,22 +59,27 @@ dart run lib/main.dart
 calculator_ffi/
 ├── flutter_app/
 │   ├── lib/
-│   │   ├── main.dart                          ← Console demo (Flutter UI ready)
+│   │   ├── main.dart                          ← Console demo (Phase 1 & Phase 2)
 │   │   ├── ffi/
 │   │   │   ├── dynamic_library_loader.dart    ← Platform detection & DynamicLibrary.open
 │   │   │   └── bindings/
-│   │   │       └── calculator_bindings.dart   ← Typedefs, lookup(), asFunction()
+│   │   │       ├── calculator_bindings.dart   ← Arithmetic FFI bindings
+│   │   │       └── string_bindings.dart       ← String FFI bindings
 │   │   └── services/
-│   │       └── calculator_service.dart        ← Clean high-level Dart API
+│   │       ├── calculator_service.dart        ← High-level arithmetic Dart API
+│   │       └── string_service.dart            ← High-level string Dart API (memory safe)
 │   ├── test/
-│   │   └── calculator_ffi_test.dart           ← Unit test suite
+│   │   ├── calculator_ffi_test.dart           ← Arithmetic unit tests
+│   │   └── string_ffi_test.dart               ← String unit tests
 │   └── pubspec.yaml
 │
 ├── native/
 │   ├── include/
-│   │   └── calculator.h                       ← C header & EXPORT macros
+│   │   ├── calculator.h                       ← C arithmetic header & EXPORT macro
+│   │   └── strings.h                          ← C string header
 │   ├── src/
-│   │   └── calculator.c                       ← Primitive arithmetic functions
+│   │   ├── calculator.c                       ← Primitive arithmetic functions
+│   │   └── strings.c                          ← String manipulation & memory functions
 │   ├── build/
 │   │   └── macos/                             ← Generated shared dynamic library
 │   ├── scripts/
@@ -83,7 +88,8 @@ calculator_ffi/
 │   └── README.md
 │
 ├── docs/
-│   ├── phase_01.md                            ← Deep dive documentation & challenge
+│   ├── phase_01.md                            ← Deep dive guide & challenge
+│   ├── phase_02.md                            ← String encodings, heap rules & challenge
 │   └── ffi_notes.md                           ← Running FFI terms glossary
 │
 └── README.md
