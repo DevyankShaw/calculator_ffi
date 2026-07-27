@@ -1,39 +1,49 @@
 import 'services/calculator_service.dart';
+import 'services/string_service.dart';
 
 void main() {
   print('═══════════════════════════════════════════════════════════');
-  print('  Flutter + C (FFI) Calculator Demo — Phase 1');
+  print('  Flutter + C (FFI) Calculator Demo — Phase 1 & Phase 2');
   print('═══════════════════════════════════════════════════════════');
   
-  final service = CalculatorService();
+  // ─── Phase 1: Arithmetic Operations ─────────────────────
+  final calcService = CalculatorService();
 
-  final sum = service.add(15, 27);
-  print('• add(15, 27)         = $sum');
+  print('\n[Phase 1: Primitive Arithmetic]');
+  print('• add(15, 27)         = ${calcService.add(15, 27)}');
+  print('• multiply(6, 7)      = ${calcService.multiply(6, 7)}');
+  print('• factorial(5)        = ${calcService.factorial(5)}');
+  print('• subtract(10, 4)     = ${calcService.subtract(10, 4)}');
+  print('• power(2, 10)        = ${calcService.power(2, 10)}');
 
-  final product = service.multiply(6, 7);
-  print('• multiply(6, 7)      = $product');
+  // ─── Phase 2: String Handling & Memory Management ───────
+  final strService = StringService();
 
-  final fact5 = service.factorial(5);
-  print('• factorial(5)        = $fact5');
-
-  final fact10 = service.factorial(10);
-  print('• factorial(10)       = $fact10');
-
-  final factErr = service.factorial(-5);
-  print('• factorial(-5) [err] = $factErr');
+  print('\n[Phase 2: String Handling & Memory Management]');
   
-  final diff = service.subtract(10, 4);
-  print('• subtract(10, 4)     = $diff');
+  // 1. Get static version string
+  final version = strService.getVersion();
+  print('• getVersion()        = "$version"');
 
-  final diffErr = service.subtract(-5, 10);
-  print('• subtract(-5, 10) [err] = $diffErr');
+  // 2. Pass string to native C print
+  print('• Calling printMessage()...');
+  strService.printMessage('Hello from Dart FFI String Marshaller!');
 
-  final pow2to10 = service.power(2, 10);
-  print('• power(2, 10)        = $pow2to10');
+  // 3. Dynamic reverse string in native C heap
+  const sample = 'Flutter + C FFI';
+  final reversed = strService.reverseString(sample);
+  print('• reverseString("$sample") = "$reversed"');
 
-  final powErr = service.power(3, -1);
-  print('• power(3, -1) [err]  = $powErr');
-  
-  print('═══════════════════════════════════════════════════════════');
-  print('All native C functions called successfully via dart:ffi!');
+  // 4. Dynamic uppercase string in native C heap
+  const upperSample = 'Hello FFI!';
+  final uppercased = strService.toUppercase(upperSample);
+  print('• toUppercase("$upperSample") = "$uppercased"');
+
+  // 5. Count vowels in string via C
+  const vowelSample = 'Programming Is Fun';
+  final vowelCount = strService.countVowels(vowelSample);
+  print('• countVowels("$vowelSample") = $vowelCount');
+
+  print('\n═══════════════════════════════════════════════════════════');
+  print('All native arithmetic & string functions executed cleanly!');
 }

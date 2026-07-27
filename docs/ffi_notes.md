@@ -41,3 +41,47 @@ C++ linkage directive ensuring that standard C symbol names are used without C++
 
 ### `visibility("default")` / `__declspec(dllexport)`
 Attributes telling the compiler and linker to expose the annotated function symbol in the dynamic library's public symbol table.
+
+---
+
+## Phase 2: String Handling & Memory Management
+
+### `Pointer<Utf8>`
+A Dart FFI pointer type representing a sequence of UTF-8 encoded bytes stored in unmanaged native memory.
+
+### `toNativeUtf8()`
+A `package:ffi` extension method that encodes a Dart `String` (UTF-16) into UTF-8 bytes in native unmanaged memory and appends a trailing null terminator byte (`\0`). The caller **must** explicitly free this memory using `calloc.free()`.
+
+### `toDartString()`
+A `package:ffi` extension method that reads a null-terminated UTF-8 byte array from native memory (`Pointer<Utf8>`) and decodes it into a managed Dart `String` (UTF-16).
+
+### Null-Terminated String (`\0` / `0x00`)
+The standard C string representation where a byte of value `0` marks the end of the character sequence. Necessary because raw C pointers (`char*`) store no length metadata.
+
+### Memory Ownership Rules
+- **Rule 1 (Dart Allocated)**: Any memory allocated by Dart (e.g., via `toNativeUtf8()` or `calloc`) **must** be freed by Dart using `calloc.free(ptr)`.
+- **Rule 2 (C Allocated)**: Any memory allocated on the C heap (e.g., via `malloc()` inside C functions) **must** be freed using a custom C exporter like `free_string(ptr)`. Never pass a C `malloc` pointer to Dart's `calloc.free()`.
+
+### `const char*` vs `char*`
+- `const char*`: Read-only string pointer contract. Guarantees the function will not mutate the string. Safe to pass read-only string literals (`.rodata`).
+- `char*`: Mutable string pointer used for in-place modifications or newly allocated heap memory buffers.
+
+### Include Guards (`#ifndef` / `#define` / `#endif`)
+C preprocessor directives in `.h` files that prevent header code from being compiled multiple times if included in several source files.
+
+### `<ctype.h>`
+Standard C library header containing character transformation functions like `toupper()` and `tolower()`.
+
+---
+
+## Native Debugging Techniques
+
+### 1. `printf` Logging
+Adding `printf` statements directly inside C source files. Output prints directly to standard output when running `dart run` or `dart test`.
+
+### 2. Standalone C Driver
+Compiling C source files with a temporary `main()` function using `clang` to verify native logic in isolation without Dart VM overhead.
+
+### 3. Debugging with `LLDB`
+Compiling the dynamic library with debug symbols (`clang -g`) and attaching `lldb` to the `dart` binary (`lldb -- dart test`) to set breakpoints and step line-by-line through C stack frames.
+

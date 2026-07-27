@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - Phase 2: String Handling & Memory Management
+
+### Added
+- **Native Strings C Module**: `strings.h` and `strings.c` implementing `print_message`, `get_version`, `reverse_string`, `free_string`, `to_uppercase`, and `count_vowels`.
+- **String FFI Bindings**: `string_bindings.dart` binding native C `const char*` / `char*` functions to `Pointer<Utf8>`.
+- **High-Level Service**: `string_service.dart` providing memory-safe string marshalling using `toNativeUtf8()`, `toDartString()`, and `try...finally` cleanup blocks for all string functions.
+- **Unit Tests**: `string_ffi_test.dart` testing string passing, returning static strings, dynamic reversal, uppercase conversion, vowel counting, and null handling (35/35 passing tests).
+- **Documentation**: Comprehensive learning guide `docs/phase_02.md` explaining string encoding, heap allocation, ownership rules, and memory leak prevention.
+
 ## [1.0.0] - Phase 1: Simple Exported Functions
 
 ### Added

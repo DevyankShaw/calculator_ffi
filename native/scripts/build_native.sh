@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
-# Determine directory paths relative to script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NATIVE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-SRC_FILE="$NATIVE_DIR/src/calculator.c"
+SRC_CALCULATOR="$NATIVE_DIR/src/calculator.c"
+SRC_STRINGS="$NATIVE_DIR/src/strings.c"
 INC_DIR="$NATIVE_DIR/include"
 
 OS_NAME="$(uname -s)"
@@ -20,7 +20,7 @@ if [ "$OS_NAME" = "Darwin" ]; then
     clang -shared -fPIC -fvisibility=hidden \
         -I"$INC_DIR" \
         -o "$OUT_FILE" \
-        "$SRC_FILE"
+        "$SRC_CALCULATOR" "$SRC_STRINGS"
         
     echo "Successfully built: $OUT_FILE"
     echo "Exported symbols:"
@@ -33,7 +33,7 @@ elif [ "$OS_NAME" = "Linux" ]; then
     clang -shared -fPIC -fvisibility=hidden \
         -I"$INC_DIR" \
         -o "$OUT_FILE" \
-        "$SRC_FILE"
+        "$SRC_CALCULATOR" "$SRC_STRINGS"
         
     echo "Successfully built: $OUT_FILE"
     echo "Exported symbols:"
