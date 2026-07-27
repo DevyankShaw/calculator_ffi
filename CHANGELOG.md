@@ -11,6 +11,9 @@ All notable changes to this project will be documented in this file.
 - **Unit Tests**: `string_ffi_test.dart` testing string passing, returning static strings, dynamic reversal, uppercase conversion, vowel counting, and null handling (35/35 passing tests).
 - **Documentation**: Comprehensive learning guide `docs/phase_02.md` explaining string encoding, heap allocation, ownership rules, and memory leak prevention.
 
+### Refactored
+- **Project Name**: Renamed project branding and references from `calculator_ffi` to `dart_ffi_internals` to reflect the expanded scope beyond basic arithmetic (including C strings, memory management, arrays, and callbacks).
+
 ## [1.0.0] - Phase 1: Simple Exported Functions
 
 ### Added

@@ -1,4 +1,4 @@
-# Flutter + C (FFI) Calculator — Learning Project
+# Dart FFI Internals — Learning Project
 
 A step-by-step, zero-abstraction educational project designed to master the internals of **Dart FFI** and native C interoperability from scratch.
 
@@ -56,7 +56,7 @@ dart run lib/main.dart
 ## 📂 Project Structure
 
 ```
-calculator_ffi/
+dart_ffi_internals/
 ├── flutter_app/
 │   ├── lib/
 │   │   ├── main.dart                          ← Console demo (Phase 1 & Phase 2)
